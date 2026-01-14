@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Makar Sankranti Celebration</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ff6f00,#ffca28,#ff8f00);
+    background-size: 300% 300%;
+    animation: bgMove 10s infinite;
+    overflow-x:hidden;
+}
+
+h1, h2, h3{
+    font-family: 'Playfair Display', serif;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* NAV CENTER */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:20px;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+}
+
+nav span{
+    cursor:pointer;
+    padding:10px 22px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    transition:0.3s;
+}
+
+nav span:hover{
+    background:white;
+    color:#ff6f00;
+}
+
+/* PAGE SYSTEM */
+.page{
+    display:none;
+    min-height:80vh;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.page.active{
+    display:block;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(30px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+h1{
+    font-size:3.2rem;
+    color:white;
+    text-shadow:3px 3px 10px rgba(0,0,0,0.5);
+}
+
+h2{
+    font-size:2.3rem;
+    color:#ff6f00;
+}
+
+p{
+    font-size:1.15rem;
+    line-height:1.8;
+    margin-top:20px;
+    color:#333;
+}
+
+/* CARD + WHITE SECTION MAGIC */
+.card{
+    background: linear-gradient(120deg, #fffaf0, #fff3e0);
+    border-radius:30px;
+    padding:45px;
+    max-width:900px;
+    margin:40px auto;
+    box-shadow:0 20px 45px rgba(0,0,0,0.3);
+    position:relative;
+    overflow:hidden;
+}
+
+/* BUTTON */
+button{
+    padding:16px 40px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(to right,#ff5722,#ff9800);
+    color:white;
+    cursor:pointer;
+    margin-top:35px;
+    animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+
+/* FLOATING KITE */
+.soft-kite{
+    position:absolute;
+    bottom:-20px;
+    right:20px;
+    width:100px;
+    opacity:0.6;
+    animation: floatKite 6s ease-in-out infinite;
+}
+
+@keyframes floatKite{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(-20px); }
+    100%{ transform: translateY(0); }
+}
+
+/* SPARKLES */
+.sparkle{
+    position:absolute;
+    font-size:18px;
+    opacity:0;
+    animation: sparkle 3s infinite;
+}
+
+@keyframes sparkle{
+    0%{ opacity:0; transform:scale(0.5); }
+    50%{ opacity:1; transform:scale(1.2); }
+    100%{ opacity:0; transform:scale(0.5); }
+}
+
+/* KITES FLYING */
+.kite{
+    position:absolute;
+    font-size:45px;
+    animation: fly 7s linear infinite;
+}
+
+@keyframes fly{
+    0%{left:-60px; top:85%}
+    100%{left:110%; top:10%}
+}
+
+/* FIREWORK */
+.fire{
+    position:fixed;
+    font-size:30px;
+    animation: blast 1.5s ease forwards;
+}
+
+@keyframes blast{
+    0%{transform:scale(0); opacity:1}
+    100%{transform:scale(2.5); opacity:0}
+}
+
+footer{
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:1.1rem;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <span onclick="openPage('home')">Home</span>
+    <span onclick="openWishes()">Wishes</span>
+    <span onclick="openPage('celebrate')">Celebration</span>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <h1>🪁 Happy Makar Sankranti ☀️</h1>
+
+    <div class="card">
+        <p>
+            Makar Sankranti is a celebration of light, positivity, and fresh beginnings.  
+            Just like kites rise high in the sky, may your dreams rise higher every day.
+        </p>
+
+        <button onclick="fireworks()">Feel the Festive Magic ✨</button>
+
+        <!-- floating kite -->
+        <img src="https://i.pinimg.com/736x/e4/1a/ba/e41aba115745f47392625662b277d976.jpg" class="soft-kite">
+
+        <!-- sparkles -->
+        <span class="sparkle" style="top:20%; left:25%;">✨</span>
+        <span class="sparkle" style="top:60%; left:70%;">✨</span>
+    </div>
+</div>
+
+<!-- WISHES -->
+<div id="wishes" class="page">
+    <h2>Warm Wishes 💛</h2>
+
+    <div class="card">
+        <p>
+            May this beautiful festival fill your life with sunshine, peace,  
+            success, and endless happiness.
+        </p>
+
+        <p>
+            Let go of worries, welcome new hopes,  
+            and move forward with confidence and joy.
+        </p>
+
+        <h3 style="margin-top:25px;">— Sejal Singh</h3>
+
+        <img src="https://i.pinimg.com/736x/e4/1a/ba/e41aba115745f47392625662b277d976.jpg" class="soft-kite">
+
+        <span class="sparkle" style="top:30%; left:15%;">✨</span>
+        <span class="sparkle" style="top:70%; left:80%;">✨</span>
+    </div>
+</div>
+
+<!-- CELEBRATION -->
+<div id="celebrate" class="page">
+    <h2>Let’s Celebrate 🎉</h2>
+
+    <div class="card">
+        <p>
+            Festivals are meant to be celebrated with joy, colors, and smiles.  
+            Click below and feel the celebration come alive.
+        </p>
+
+        <button onclick="celebrate()">Start Celebration 🎆</button>
+
+        <img src="https://i.pinimg.com/736x/4f/14/f7/4f14f73e2d5001b3eba7f22fb86969dd.jpg" class="soft-kite">
+    </div>
+</div>
+
+<div class="kite">🪁</div>
+<div class="kite" style="animation-delay:2s;">🪁</div>
+<div class="kite" style="animation-delay:4s;">🪁</div>
+
+<footer>
+    With warmth, joy and festive vibes 💛  
+    <br>— Sejal Singh
+</footer>
+
+<script>
+function openPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function fireworks(){
+    for(let i=0;i<18;i++){
+        let f=document.createElement("div");
+        f.className="fire";
+        f.innerHTML="🎆";
+        f.style.left=Math.random()*100+"%";
+        f.style.top=Math.random()*100+"%";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1500);
+    }
+}
+
+function openWishes(){
+    openPage('wishes');
+    fireworks();
+}
+
+function celebrate(){
+    fireworks();
+    document.body.style.transform="scale(1.03)";
+    setTimeout(()=>document.body.style.transform="scale(1)",250);
+}
+</script>
+
+</body>
+</html>
